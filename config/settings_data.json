@@ -977,7 +977,8 @@
               "text": "",
               "tag": "PRÓXIMAMENTE",
               "date": "SABADO 05 DIC A LAS 00:00HRS",
-              "button_label": "Avísame",
+              "button_label": "SIGUE EL CANAL",
+              "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "kakashi",
               "link": ""
             }
@@ -990,7 +991,8 @@
               "text": "",
               "tag": "PRÓXIMAMENTE",
               "date": "SABADO 05 DIC A LAS 00:00HRS",
-              "button_label": "Avísame",
+              "button_label": "SIGUE EL CANAL",
+              "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "itachi",
               "link": ""
             }
@@ -1003,7 +1005,8 @@
               "text": "",
               "tag": "PRÓXIMAMENTE",
               "date": "SABADO 05 DIC A LAS 00:00HRS",
-              "button_label": "Avísame",
+              "button_label": "SIGUE EL CANAL",
+              "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "gaara",
               "link": ""
             }
@@ -1016,7 +1019,8 @@
               "text": "",
               "tag": "PRÓXIMAMENTE",
               "date": "SABADO 05 DIC A LAS 00:00HRS",
-              "button_label": "Avísame",
+              "button_label": "SIGUE EL CANAL",
+              "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "",
               "link": ""
             }
@@ -1033,7 +1037,9 @@
           "heading_red": "viene",
           "subheading": "Próximos drops de WF Urban Muscle",
           "default_link": "",
-          "show_form": true,
+          "mode": "whatsapp",
+          "whatsapp_link": "",
+          "wa_label": "Únete a la comunidad",
           "darken": true,
           "columns": 4,
           "padding": 48
