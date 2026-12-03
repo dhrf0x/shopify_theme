@@ -588,7 +588,7 @@
         "settings": {
           "title": "PRODUCTO EN OFERTA",
           "link_text": "Ver todo",
-          "link_url": "shopify://collections"
+          "link_url": "shopify://collections/ofertas"
         }
       },
       "login-split": {
