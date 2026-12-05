@@ -972,7 +972,7 @@
           "drop_WLCPXz": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_kakashi_1080x1350_77c3dbe2-2a4d-4b62-8eb7-1a86d09cd7c1.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
@@ -986,7 +986,7 @@
           "wtf-proximamente-0": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_itachi_1080x1350_61ef3360-c641-477b-8099-a12a6e4be13e.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
@@ -1000,7 +1000,7 @@
           "wtf-proximamente-1": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_gaara_1080x1350_cdfd2cf0-0106-48eb-a7d3-cfc7010cdad8.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
