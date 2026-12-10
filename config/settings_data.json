@@ -1013,12 +1013,13 @@
           },
           "wtf-proximamente-2": {
             "type": "drop",
+            "disabled": true,
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
+              "image": "shopify://shop_images/WF_proximamente_gohan-ssj2_1080x1350_24bc69f7-7687-404c-a84d-f09758b86650.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
-              "date": "SIN FECHA DE SALIDA",
+              "date": "Sabado 12 de diciembre 00:00hrs",
               "button_label": "SIGUE EL CANAL",
               "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "",
