@@ -700,8 +700,8 @@
           "slide_HUgVVp": {
             "type": "slide",
             "settings": {
-              "video": "shopify://files/videos/WF-AOT-bestia-eren_1920x750_proximamente_PC-HD.mp4",
-              "mobile_video": "shopify://files/videos/WF-AOT-bestia-eren_720x1280_proximamente_celular.mp4",
+              "video": "shopify://files/videos/WF-AOT-3modelos_1920x750_proximamente_PC-HD.mp4",
+              "mobile_video": "shopify://files/videos/WF-AOT-3modelos_720x1280_proximamente_celular.mp4",
               "desktop_link": "shopify://collections/productos-nuevos",
               "mobile_link": "shopify://collections/productos-nuevos"
             }
