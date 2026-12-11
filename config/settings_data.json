@@ -1013,7 +1013,6 @@
           },
           "wtf-proximamente-2": {
             "type": "drop",
-            "disabled": true,
             "settings": {
               "image": "shopify://shop_images/WF_proximamente_gohan-ssj2_1080x1350_24bc69f7-7687-404c-a84d-f09758b86650.jpg",
               "title": "",
