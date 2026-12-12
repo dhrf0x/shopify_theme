@@ -972,11 +972,11 @@
           "drop_WLCPXz": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_eren_1080x1350_3cee20e7-5779-466c-aafe-1ae2684bc6e0.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
-              "date": "Sabado 12 de diciembre 00:00hrs",
+              "date": "proximamente",
               "button_label": "SIGUE EL CANAL",
               "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "",
@@ -986,11 +986,11 @@
           "wtf-proximamente-0": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_titan-bestia_1080x1350_84b2e6ec-5e6d-49ee-9622-6a9a98c59149.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
-              "date": "Sabado 12 de diciembre 00:00hrs",
+              "date": "proximamente",
               "button_label": "SIGUE EL CANAL",
               "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "",
@@ -1000,11 +1000,11 @@
           "wtf-proximamente-1": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_levi_1080x1350_a29679f7-11c0-4c76-b72c-b55595e117dc.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
               "tag": "PRÓXIMAMENTE",
-              "date": "Sabado 12 de diciembre 00:00hrs",
+              "date": "proximamente",
               "button_label": "SIGUE EL CANAL",
               "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
               "drop_tag": "gaara",
@@ -1014,10 +1014,10 @@
           "wtf-proximamente-2": {
             "type": "drop",
             "settings": {
-              "image": "shopify://shop_images/WF_proximamente_gohan-ssj2_1080x1350_24bc69f7-7687-404c-a84d-f09758b86650.jpg",
+              "image": "shopify://shop_images/WF_proximamente_misterio.jpg",
               "title": "",
               "text": "",
-              "tag": "PRÓXIMAMENTE",
+              "tag": "proximamente",
               "date": "Sabado 12 de diciembre 00:00hrs",
               "button_label": "SIGUE EL CANAL",
               "whatsapp_link": "https://whatsapp.com/channel/0029VbDwqNd11ulQ7NMsoK2Z",
