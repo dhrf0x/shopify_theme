@@ -958,8 +958,8 @@
       "wtf-video": {
         "type": "wtf-video",
         "settings": {
-          "video": "shopify://files/videos/WF-gohan-ssj2_1920x750_proximamente_PC-HD.mp4",
-          "video_mobile": "shopify://files/videos/WF-gohan-ssj2_720x1280_proximamente_celular.mp4",
+          "video": "shopify://files/videos/WF-gohan-ssj2_1920x750_ya-disponible_PC-HD.mp4",
+          "video_mobile": "shopify://files/videos/WF-gohan-ssj2_720x1280_ya-disponible_celular.mp4",
           "heading": "",
           "button_label": "PROXIMAMENTE",
           "button_link": "shopify://products/jersey-goku-namek-wf-urban-muscle",
