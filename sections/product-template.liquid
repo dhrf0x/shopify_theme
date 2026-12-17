@@ -511,7 +511,7 @@
     </summary>
 
     <div class="wf-product-accordion__content">
-      <strong>{{ wf_label_2 | default: 'Largo desde cuello' }}</strong>
+      <p><strong>Medidas — {{ wf_tipo }}</strong></p>
 
       <table style="width:100%; border-collapse:collapse; margin:12px 0;">
         <tr>
@@ -520,13 +520,13 @@
           </td>
           <td style="padding:10px; border:1px solid #dddddd; text-align:center;">
             {{ wf_largo_total }}
-            <strong>{{ wf_label_3 | default: 'Ancho de pecho' }}</strong>
+            
           </td>
         </tr>
 
         <tr>
           <td style="padding:10px; border:1px solid #dddddd;">
-            <strong>Largo desde cuello</strong>
+            <strong>{{ wf_label_2 | default: 'Largo desde cuello' }}</strong>
           </td>
           <td style="padding:10px; border:1px solid #dddddd; text-align:center;">
             {{ wf_largo_cuello }}
@@ -535,7 +535,7 @@
 
         <tr>
           <td style="padding:10px; border:1px solid #dddddd;">
-            <strong>Ancho de pecho</strong>
+            <strong>{{ wf_label_3 | default: 'Ancho de pecho' }}</strong>
           </td>
           <td style="padding:10px; border:1px solid #dddddd; text-align:center;">
             {{ wf_ancho }}
