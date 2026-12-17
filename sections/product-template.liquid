@@ -487,6 +487,20 @@
   {% assign wf_largo_total = '71 cm' %}
   {% assign wf_largo_cuello = '63 cm' %}
   {% assign wf_ancho = '58 cm' %}
+
+  {% elsif wf_tags contains 'overcrop' %}
+  {% assign wf_tipo = 'Overcrop' %}
+  {% assign wf_largo_total = '50 cm' %}
+  {% assign wf_largo_cuello = '42 cm' %}
+  {% assign wf_ancho = '54 cm' %}
+
+{% elsif wf_tags contains 'jogger' %}
+  {% assign wf_tipo = 'Jogger' %}
+  {% assign wf_largo_total = '100 cm' %}
+  {% assign wf_label_2 = 'Ancho de cintura sin estirar' %}
+  {% assign wf_largo_cuello = '30 cm' %}
+  {% assign wf_label_3 = 'Ancho de cintura estirado' %}
+  {% assign wf_ancho = '58 cm' %}
 {% endif %}
 
 {% if wf_tipo != blank %}
@@ -497,7 +511,7 @@
     </summary>
 
     <div class="wf-product-accordion__content">
-      <p><strong>Medidas — {{ wf_tipo }}</strong></p>
+      <strong>{{ wf_label_2 | default: 'Largo desde cuello' }}</strong>
 
       <table style="width:100%; border-collapse:collapse; margin:12px 0;">
         <tr>
@@ -506,6 +520,7 @@
           </td>
           <td style="padding:10px; border:1px solid #dddddd; text-align:center;">
             {{ wf_largo_total }}
+            <strong>{{ wf_label_3 | default: 'Ancho de pecho' }}</strong>
           </td>
         </tr>
 
