@@ -700,6 +700,8 @@
           "slide_HUgVVp": {
             "type": "slide",
             "settings": {
+              "image": "shopify://shop_images/WF-banner-ya_portada_PC_1920x750_1859ba1a-b184-4e46-b83a-ed645b0a921f.jpg",
+              "mobile_image": "shopify://shop_images/WF-banner-ya_portada_celular_720x1280_bb917253-3cd5-4817-a022-7a31d6e0a066.jpg",
               "video": "shopify://files/videos/WF-banner-video-ya_pc_1.mp4",
               "mobile_video": "shopify://files/videos/WF-banner-video-ya_movil_1.mp4",
               "desktop_link": "shopify://collections/productos-nuevos",
