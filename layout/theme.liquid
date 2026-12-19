@@ -157,52 +157,17 @@ document.addEventListener('DOMContentLoaded', function(){
   new MutationObserver(wfSync).observe(document.body, { attributes: true, attributeFilter: ['aria-hidden'], subtree: true, childList: true });
 });
 </script>
-<style>
-  html.wf-no-cart #cartSidebar,
-  html.wf-no-cart .js-off-canvas-overlay { visibility: hidden !important; }
-</style>
 <script>
-(function(){
-  var KEY = 'wfNoCartOpen';
-  var t = 0;
-  try { t = parseInt(sessionStorage.getItem(KEY) || '0', 10); } catch(e){}
-  var active = t && (Date.now() - t < 15000);
-  if (active) {
-    try { sessionStorage.removeItem(KEY); } catch(e){}
-    document.documentElement.classList.add('wf-no-cart');
-  }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('#cartSidebar a[href*="/products/"]');
-    if (a) { try { sessionStorage.setItem(KEY, String(Date.now())); } catch(err){} }
-  }, true);
-  if (!active) return;
-  document.addEventListener('DOMContentLoaded', function(){
-    var sb = document.getElementById('cartSidebar');
-    var obs = null, done = false;
-    function closeIt(){
-      if (!sb || done) return;
-      var open = sb.classList.contains('is-open') || sb.getAttribute('aria-hidden') === 'false';
-      if (open) {
-        var btn = sb.querySelector('[data-close], .close-button');
-        if (btn) btn.click();
-      }
-    }
-    function stop(){
-      if (done) return;
-      closeIt();
-      done = true;
-      if (obs) obs.disconnect();
-      setTimeout(function(){ document.documentElement.classList.remove('wf-no-cart'); }, 600);
-    }
-    if (sb) {
-      obs = new MutationObserver(closeIt);
-      obs.observe(sb, { attributes: true, attributeFilter: ['class', 'aria-hidden'] });
-    }
-    closeIt();
-    setTimeout(stop, 3000);
-    document.addEventListener('pointerdown', stop, { once: true, capture: true });
-  });
-})();
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('#cartSidebar a[href*="/products/"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  var href = a.href;
+  var sb = document.getElementById('cartSidebar');
+  var btn = sb && sb.querySelector('[data-close], .close-button');
+  if (btn) btn.click();
+  setTimeout(function(){ window.location.href = href; }, 350);
+}, true);
 </script>
 </head>
 
