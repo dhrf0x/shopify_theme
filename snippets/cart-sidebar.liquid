@@ -338,7 +338,7 @@ function loadWFCartRecommendations() {
         products.forEach(function(product) {
               var image = product.featured_image || '';
     if (image) { image += (image.indexOf('?') > -1 ? '&' : '?') + 'width=360'; }
-          var url = product.url || (root + 'products/' + product.handle);
+              var url = root + 'products/' + product.handle;
 
           var price = new Intl.NumberFormat('es-MX', {
             style: 'currency',
