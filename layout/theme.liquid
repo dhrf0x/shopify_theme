@@ -157,6 +157,43 @@ document.addEventListener('DOMContentLoaded', function(){
   new MutationObserver(wfSync).observe(document.body, { attributes: true, attributeFilter: ['aria-hidden'], subtree: true, childList: true });
 });
 </script>
+<style>
+  html.wf-pre #cartSidebar,
+  html.wf-pre .js-off-canvas-overlay { visibility: hidden !important; }
+  html.wf-pre .content_pushed-left {
+    transform: none !important; left: 0 !important; right: auto !important;
+    margin-left: 0 !important; transition: none !important;
+  }
+</style>
+<script>
+(function(){
+  var html = document.documentElement;
+  html.classList.add('wf-pre');
+  var interacted = false;
+  function onInteract(){
+    if (interacted) return;
+    interacted = true;
+    html.classList.remove('wf-pre');
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function(ev){
+    window.addEventListener(ev, onInteract, { capture: true, passive: true });
+  });
+  function closeCart(){
+    var sb = document.getElementById('cartSidebar');
+    if (!sb) return;
+    try { if (window.jQuery) { jQuery(sb).foundation('close'); return; } } catch(e){}
+    var btn = sb.querySelector('[data-close], .close-button');
+    if (btn) btn.click();
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var sb = document.getElementById('cartSidebar');
+    if (!sb) return;
+    new MutationObserver(function(){
+      if (!interacted && sb.classList.contains('is-open')) closeCart();
+    }).observe(sb, { attributes: true, attributeFilter: ['class'] });
+  });
+})();
+</script>
 </head>
 
 <body id="{{ page_title | handle }}" class="{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}" >
