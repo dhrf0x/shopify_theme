@@ -120,6 +120,16 @@
 <meta name="color-scheme" content="only light">
 <style>
   :root { color-scheme: only light; }
+  @media (prefers-color-scheme: dark) {
+    #PageContainer .main-content a:not([class*="btn"]):not([class*="button"]) {
+      color: #d6d6d6 !important;
+    }
+    #PageContainer .main-content a[class*="active"],
+    #PageContainer .main-content [class*="active"] > a,
+    #PageContainer .main-content a[aria-current] {
+      color: #ffffff !important;
+    }
+  }
 </style>
 </head>
 
