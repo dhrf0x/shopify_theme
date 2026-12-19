@@ -13,25 +13,7 @@
 {% comment -%} El header siempre tiene fondo oscuro (overlay transparente o sticky #111110) {%- endcomment %}
 {% assign logo_id = 'logo-white.png' %}
 <style>
-  html body #burger,
-  html body .burger-container {
-    opacity: 1 !important;
-    filter: none !important;
-  }
-  html body #burger .bar {
-    visibility: hidden !important;
-    opacity: 1 !important;
-  }
-  html body #burger .bar::before {
-    content: "" !important;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 2px !important;
-    background: #111111 !important;
-    border-radius: 2px !important;
-    visibility: visible !important;
-  }
+
 </style>
 <div class="header-container {{ header_overlay }} js-animate-appear-show" data-section-id="{{ section.id }}" data-section-type="header">
   <header id="main-header">
@@ -40,12 +22,15 @@
       <!-- ① LEFT: burger (mobile) + nav de género (desktop) -->
       <div class="wf-header__left">
         <!-- Burger solo en mobile/tablet -->
-        <div class="burger-container hide-for-large" data-toggle="mobileMenuSidebar">
-          <div id="burger">
-            <div class="bar topBar"></div>
-            <div class="bar btmBar"></div>
-          </div>
-        </div>
+        <div class="burger-container hide-for-large" data-toggle="mobileMenuSidebar" style="opacity:1 !important; filter:none !important; visibility:visible !important;">
+  <div id="burger" style="opacity:1 !important; filter:none !important; display:flex !important; align-items:center; justify-content:center; width:34px; height:34px;">
+    <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true" style="display:block;">
+      <rect x="0" y="1" width="26" height="3" rx="1.5" fill="#111111"/>
+      <rect x="0" y="7.5" width="26" height="3" rx="1.5" fill="#111111"/>
+      <rect x="0" y="14" width="26" height="3" rx="1.5" fill="#111111"/>
+    </svg>
+  </div>
+</div>
 
         <!-- Menú de género en desktop -->
         <nav class="wf-gender-nav show-for-large" aria-label="Navegación por género">
