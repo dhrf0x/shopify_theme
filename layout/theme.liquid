@@ -137,6 +137,26 @@
 #site-footer p, #site-footer span, #site-footer li, #site-footer a { color: #444444 !important; }
 @media (prefers-color-scheme: dark) { #site-footer p, #site-footer span, #site-footer li, #site-footer a { color: #cfcfcf !important; } }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var SEL = 'a[href], button, input, select, textarea, [tabindex]';
+  function wfSync(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      var hidden = el.closest('[aria-hidden="true"]');
+      if (hidden && el.getAttribute('tabindex') !== '-1'){
+        el.setAttribute('data-wf-tab', el.getAttribute('tabindex') || '');
+        el.setAttribute('tabindex', '-1');
+      } else if (!hidden && el.hasAttribute('data-wf-tab')){
+        var t = el.getAttribute('data-wf-tab');
+        if (t) { el.setAttribute('tabindex', t); } else { el.removeAttribute('tabindex'); }
+        el.removeAttribute('data-wf-tab');
+      }
+    });
+  }
+  wfSync();
+  new MutationObserver(wfSync).observe(document.body, { attributes: true, attributeFilter: ['aria-hidden'], subtree: true, childList: true });
+});
+</script>
 </head>
 
 <body id="{{ page_title | handle }}" class="{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}" >
