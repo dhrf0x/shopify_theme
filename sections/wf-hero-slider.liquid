@@ -32,13 +32,8 @@ style="display:flex!important; position:absolute!important; left:0!important; z-
 
   {% if block.settings.video != blank %}
 
-    {{ block.settings.video | video_tag:
-      autoplay: true,
-      loop: true,
-      muted: true,
-      controls: false,
-      playsinline: true
-    }}
+{%- assign wf_pc_srcs = block.settings.video.sources | where: 'format', 'mp4' | sort: 'height' -%}
+<video class="wf-lazy-video" data-media="(min-width: 750px)" data-src="{{ wf_pc_srcs.last.url }}" poster="{{ block.settings.video.preview_image | image_url: width: 1920 }}" autoplay muted loop playsinline preload="none"></video>
 
   {% elsif block.settings.image != blank %}
 
@@ -58,13 +53,8 @@ style="display:flex!important; position:absolute!important; left:0!important; z-
 
     {% if block.settings.mobile_video != blank %}
 
-      {{ block.settings.mobile_video | video_tag:
-        autoplay: true,
-        loop: true,
-        muted: true,
-        controls: false,
-        playsinline: true
-      }}
+  {%- assign wf_mb_srcs = block.settings.mobile_video.sources | where: 'format', 'mp4' | sort: 'height' -%}
+<video class="wf-lazy-video" data-media="(max-width: 749px)" data-src="{{ wf_mb_srcs.first.url }}" poster="{{ block.settings.mobile_video.preview_image | image_url: width: 720 }}" autoplay muted loop playsinline preload="none"></video>
 
     {% elsif block.settings.mobile_image != blank %}
 
@@ -428,7 +418,28 @@ showSlide(0);
   startAuto();
 })();
 </script>
-
+<script>
+(function(){
+  function wfLoadVideos(){
+    document.querySelectorAll('video.wf-lazy-video').forEach(function(v){
+      if (v.dataset.loaded) return;
+      if (window.matchMedia(v.dataset.media).matches){
+        v.src = v.dataset.src;
+        v.dataset.loaded = '1';
+        v.load();
+        var p = v.play();
+        if (p && p.catch) p.catch(function(){});
+      }
+    });
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', wfLoadVideos);
+  } else {
+    wfLoadVideos();
+  }
+  window.addEventListener('resize', wfLoadVideos);
+})();
+</script>
 {% schema %}
 {
   "name": "WF Hero Slider",
