@@ -275,6 +275,26 @@ document.addEventListener('click', function(e) {
   });
 });
 // WF - Recomendaciones dentro del carrito
+// WF - Guardar recomendaciones para no pedirlas dos veces
+window.wfRecCache = window.wfRecCache || {};
+function wfGetRecs(productId) {
+  var root = (window.Shopify && Shopify.routes) ? Shopify.routes.root : '/';
+  if (!window.wfRecCache[productId]) {
+    window.wfRecCache[productId] = fetch(root + 'recommendations/products.json?product_id=' + productId + '&limit=6&intent=related')
+      .then(function(response) {
+        if (!response.ok) throw new Error('No se pudieron cargar recomendaciones');
+        return response.json();
+      })
+      .catch(function(err) { delete window.wfRecCache[productId]; throw err; });
+  }
+  return window.wfRecCache[productId];
+}
+// WF - Si estoy en un producto, pedir sus recomendaciones desde ya
+(function() {
+  var meta = window.ShopifyAnalytics && ShopifyAnalytics.meta;
+  var pid = meta && meta.product && meta.product.id;
+  if (pid) { wfGetRecs(pid).catch(function(){}); }
+})();
 function loadWFCartRecommendations() {
   var box = document.getElementById('wfCartRecommendations');
   var list = document.getElementById('wfCartRecommendationsList');
@@ -302,15 +322,7 @@ function loadWFCartRecommendations() {
 
       var productId = cart.items[0].product_id;
 
-      return fetch(
-        root + 'recommendations/products.json?product_id=' +
-        productId +
-        '&limit=6&intent=related'
-      )
-      .then(function(response) {
-        if (!response.ok) throw new Error('No se pudieron cargar recomendaciones');
-        return response.json();
-      })
+          return wfGetRecs(productId)
       .then(function(data) {
         var products = (data.products || []).filter(function(product) {
           return currentProductIds.indexOf(product.id) === -1;
@@ -382,7 +394,7 @@ var wfRecObserver = new MutationObserver(function(mutations) {
 
   wfRecTimer = setTimeout(function() {
     loadWFCartRecommendations();
-  }, 400);
+  }, 100);
 });
 
 var wfCartSidebar = document.getElementById('cartSidebarContainer');
