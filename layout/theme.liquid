@@ -130,7 +130,32 @@
       color: #ffffff !important;
     }
   }
+  /* Botón de WhatsApp: letra oscura para que se lea */
+  .wf-whatsapp-button, .wf-whatsapp-button span { color: #0b0b0b !important; }
+  .wf-whatsapp-button svg, .wf-whatsapp-button svg * { fill: #0b0b0b !important; }
+  /* Pie de página: letra más clara */
+  #site-footer p, #site-footer span, #site-footer li, #site-footer a { color: #d4d4d4 !important; }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var SEL = 'a[href], button, input, select, textarea, [tabindex]';
+  function wfSync(){
+    document.querySelectorAll(SEL).forEach(function(el){
+      var hidden = el.closest('[aria-hidden="true"]');
+      if (hidden && el.getAttribute('tabindex') !== '-1'){
+        el.setAttribute('data-wf-tab', el.getAttribute('tabindex') || '');
+        el.setAttribute('tabindex', '-1');
+      } else if (!hidden && el.hasAttribute('data-wf-tab')){
+        var t = el.getAttribute('data-wf-tab');
+        if (t) { el.setAttribute('tabindex', t); } else { el.removeAttribute('tabindex'); }
+        el.removeAttribute('data-wf-tab');
+      }
+    });
+  }
+  wfSync();
+  new MutationObserver(wfSync).observe(document.body, { attributes: true, attributeFilter: ['aria-hidden'], subtree: true, childList: true });
+});
+</script>
 </head>
 
 <body id="{{ page_title | handle }}" class="{% if customer %}customer-logged-in {% endif %}template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}" >
