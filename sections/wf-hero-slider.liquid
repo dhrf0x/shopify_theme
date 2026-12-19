@@ -33,7 +33,7 @@ style="display:flex!important; position:absolute!important; left:0!important; z-
   {% if block.settings.video != blank %}
 
 {%- assign wf_pc_srcs = block.settings.video.sources | where: 'format', 'mp4' | sort: 'height' -%}
-<video class="wf-lazy-video" data-media="(min-width: 750px)" data-src="{{ wf_pc_srcs.last.url }}" poster="{{ block.settings.video.preview_image | image_url: width: 1920 }}" autoplay muted loop playsinline preload="none"></video>
+<video class="wf-lazy-video" data-media="(min-width: 750px)" data-src="{{ wf_pc_srcs.last.url }}" poster="{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1920 }}{% else %}{{ block.settings.video.preview_image | image_url: width: 1920 }}{% endif %}" autoplay muted loop playsinline preload="none"></video>
 
   {% elsif block.settings.image != blank %}
 
@@ -54,7 +54,7 @@ style="display:flex!important; position:absolute!important; left:0!important; z-
     {% if block.settings.mobile_video != blank %}
 
   {%- assign wf_mb_srcs = block.settings.mobile_video.sources | where: 'format', 'mp4' | sort: 'height' -%}
-<video class="wf-lazy-video" data-media="(max-width: 749px)" data-src="{{ wf_mb_srcs.first.url }}" poster="{{ block.settings.mobile_video.preview_image | image_url: width: 720 }}" autoplay muted loop playsinline preload="none"></video>
+<video class="wf-lazy-video" data-media="(max-width: 749px)" data-src="{{ wf_mb_srcs.first.url }}" poster="{% if block.settings.mobile_image != blank %}{{ block.settings.mobile_image | image_url: width: 720 }}{% else %}{{ block.settings.mobile_video.preview_image | image_url: width: 720 }}{% endif %}" autoplay muted loop playsinline preload="none"></video>
 
     {% elsif block.settings.mobile_image != blank %}
 
