@@ -957,11 +957,14 @@
       },
       "wtf-video": {
         "type": "wtf-video",
+        "custom_css": [
+          "div,a,video,h2,p {display: none !important;}"
+        ],
         "settings": {
           "heading": "",
-          "button_label": "disponible",
+          "button_label": "",
           "button_link": "shopify://collections/productos-nuevos",
-          "margin": 16
+          "margin": 0
         }
       },
       "wtf-proximamente": {
