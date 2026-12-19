@@ -13,24 +13,24 @@
 {% comment -%} El header siempre tiene fondo oscuro (overlay transparente o sticky #111110) {%- endcomment %}
 {% assign logo_id = 'logo-white.png' %}
 <style>
-   html body .burger-container {
-    background: #111111 !important;
-    border: 1px solid #333333 !important;
-    border-radius: 10px !important;
-    padding: 10px 9px !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    filter: none !important;
-  }
   html body #burger,
-  html body #burger .bar {
+  html body .burger-container {
     opacity: 1 !important;
-    visibility: visible !important;
     filter: none !important;
   }
   html body #burger .bar {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
+    visibility: hidden !important;
+    opacity: 1 !important;
+  }
+  html body #burger .bar::before {
+    content: "" !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 2px !important;
+    background: #111111 !important;
+    border-radius: 2px !important;
+    visibility: visible !important;
   }
 </style>
 <div class="header-container {{ header_overlay }} js-animate-appear-show" data-section-id="{{ section.id }}" data-section-type="header">
