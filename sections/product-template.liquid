@@ -509,7 +509,6 @@
   {% assign wf_largo_cuello = '30 cm' %}
   {% assign wf_label_3 = 'Ancho de cintura estirado' %}
   {% assign wf_ancho = '55 cm' %}
-    {% assign wf_img = 'https://cdn.shopify.com/s/files/1/0719/2651/3846/files/WF-guia-medidas-pants.jpg?v=1798070184' %}
 
 {% endif %}
 
@@ -522,9 +521,6 @@
 
     <div class="wf-product-accordion__content">
       <p><strong>Medidas — {{ wf_tipo }}</strong></p>
-      {% if wf_img != blank %}
-  <img src="{{ wf_img }}" alt="Cómo medir tu prenda – {{ wf_tipo }}" loading="lazy" style="width:100%; height:auto; border-radius:10px; margin:8px 0;">
-{% endif %}
 
       <table style="width:100%; border-collapse:collapse; margin:12px 0;">
         <tr>
@@ -611,6 +607,15 @@
       loading="eager"
       style="width:100%; height:auto; display:block; border-radius:10px;"
     >
+      {% elsif wf_tipo_normalizado contains 'pants' %}
+
+  <img
+    src="https://cdn.shopify.com/s/files/1/0719/2651/3846/files/WF-guia-medidas-pants.jpg?v=1798070184"
+    alt="Guía de medidas Pants WF Urban Muscle"
+    loading="eager"
+    style="width:100%; height:auto; display:block; border-radius:10px;"
+  >
+
   {% endif %}
 
 </div>
