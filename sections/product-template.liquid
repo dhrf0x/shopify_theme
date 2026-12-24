@@ -501,6 +501,14 @@
   {% assign wf_largo_cuello = '30 cm' %}
   {% assign wf_label_3 = 'Ancho de cintura estirado' %}
   {% assign wf_ancho = '58 cm' %}
+
+  {% elsif wf_tags contains 'pants' %}
+  {% assign wf_tipo = 'Pants' %}
+  {% assign wf_largo_total = '104 cm' %}
+  {% assign wf_label_2 = 'Ancho de cintura sin estirar' %}
+  {% assign wf_largo_cuello = '30 cm' %}
+  {% assign wf_label_3 = 'Ancho de cintura estirado' %}
+  {% assign wf_ancho = '55 cm' %}
 {% endif %}
 
 {% if wf_tipo != blank %}
