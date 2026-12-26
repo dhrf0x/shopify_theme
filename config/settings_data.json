@@ -700,10 +700,10 @@
           "slide_HUgVVp": {
             "type": "slide",
             "settings": {
-              "image": "shopify://shop_images/WF-banner-prox_portada_PC_1920x750_52f1ed31-6ef5-4194-9e11-aae0be43e6c0.jpg",
-              "mobile_image": "shopify://shop_images/WF-banner-prox_portada_celular_720x1280_fb61e87c-308c-4e39-bbae-0db092db8c70.jpg",
-              "video": "shopify://files/videos/WF-banner-video-prox_PC_1920x750.mp4",
-              "mobile_video": "shopify://files/videos/WF-banner-video-prox_celular_540x960_ultraligero.mp4",
+              "image": "shopify://shop_images/WF-banner-ya_portada_PC_1920x750_1.jpg",
+              "mobile_image": "shopify://shop_images/WF-banner-ya_portada_celular_720x1280_1.jpg",
+              "video": "shopify://files/videos/WF-banner-video-ya_PC_1920x750.mp4",
+              "mobile_video": "shopify://files/videos/WF-banner-video-ya_celular_540x960_ultraligero (1).mp4",
               "desktop_link": "shopify://collections/productos-nuevos",
               "mobile_link": "shopify://collections/productos-nuevos"
             }
